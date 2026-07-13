@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Marei — Cybersecurity Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8F9;
+    --surface:#FFFFFF;
+    --ink:#101820;
+    --ink-muted:#4B5A67;
+    --ink-faint:#8996A1;
+    --primary:#0B3D59;
+    --primary-dim:#12507A;
+    --accent:#0E8A82;
+    --accent-soft:#E4F3F1;
+    --border:#E1E5E8;
+    --success:#1F9D55;
+    --radius:10px;
+    --max:1120px;
+    --shadow-sm: 0 1px 2px rgba(16,24,32,0.04), 0 1px 1px rgba(16,24,32,0.03);
+    --shadow-md: 0 8px 24px rgba(16,24,32,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,248,249,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:17px;
+  }
+  .brand-mark{
+    width:30px; height:30px; border-radius:7px;
+    background:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600;
+  }
+  nav.links{display:flex; gap:32px; align-items:center;}
+  nav.links a{
+    font-size:14.5px; font-weight:500; color:var(--ink-muted);
+    transition:color .15s ease;
+  }
+  nav.links a:hover{color:var(--primary);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px;
+    border-radius:7px;
+    font-weight:600; font-size:14.5px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{background:var(--primary-dim); box-shadow:var(--shadow-md); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--primary); border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--primary); background:var(--surface);}
+  .btn-sm{padding:8px 14px; font-size:13.5px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 72px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(560px 280px at 88% -8%, var(--accent-soft), transparent 70%);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:44px;
+    line-height:1.12;
+    font-weight:700;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.lead{
+    margin-top:18px;
+    font-size:17px;
+    color:var(--ink-muted);
+    max-width:52ch;
+  }
+  .hero-actions{
+    margin-top:30px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .hero-meta .stat{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .hero-meta .stat b{
+    display:block;
+    font-size:22px;
+    color:var(--primary);
+    font-weight:600;
+  }
+  .hero-meta .stat span{
+    font-size:12px;
+    color:var(--ink-faint);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  /* ---- signature element: clearance badge ---- */
+  .badge-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow-md);
+    overflow:hidden;
+    position:relative;
+  }
+  .badge-top{
+    background:var(--primary);
+    color:#fff;
+    padding:18px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .badge-top .id{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    opacity:0.75;
+  }
+  .badge-top .status{
+    display:flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .badge-top .status i{
+    width:7px;height:7px;border-radius:50%;
+    background:#4ADE80;
+    box-shadow:0 0 0 3px rgba(74,222,128,0.25);
+  }
+  .badge-body{padding:24px 22px 22px;}
+  .badge-photo{
+    width:64px; height:64px; border-radius:10px;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:22px; font-weight:700;
+    margin-bottom:14px;
+  }
+  .badge-body h3{font-size:19px; font-weight:600;}
+  .badge-body .role{
+    color:var(--ink-muted); font-size:13.5px; margin-top:2px;
+  }
+  .badge-divider{
+    height:1px; background:var(--border); margin:16px 0;
+  }
+  .badge-row{
+    display:flex; justify-content:space-between;
+    font-size:12.5px; padding:5px 0;
+  }
+  .badge-row .k{color:var(--ink-faint); font-family:'IBM Plex Mono', monospace;}
+  .badge-row .v{color:var(--ink); font-weight:500;}
+  .badge-scan{
+    height:26px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px);
+    opacity:0.85;
+    margin-top:18px;
+    border-radius:3px;
+  }
+  .badge-caption{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.12em;
+    margin-top:8px;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:76px 0;}
+  section.alt{background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .section-head{
+    margin-bottom:40px;
+    max-width:60ch;
+  }
+  .section-head h2{
+    font-size:30px;
+    margin-top:10px;
+    font-weight:700;
+  }
+  .section-head p{
+    margin-top:10px;
+    color:var(--ink-muted);
+    font-size:15.5px;
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap:14px;
+  }
+  .cert-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 16px;
+    text-align:center;
+    transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .cert-card:hover{border-color:var(--accent); transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .cert-glyph{
+    width:40px;height:40px;border-radius:9px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:13px;
+  }
+  .cert-card h4{font-size:14px; font-weight:600; line-height:1.3;}
+  .cert-card .issuer{
+    margin-top:5px;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .skill-block{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+  }
+  .skill-block h4{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--primary);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:6px 12px;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink-muted);
+  }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    margin-left:6px;
+    border-left:2px solid var(--border);
+    padding-left:32px;
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:36px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-39px; top:4px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--surface);
+    border:2.5px solid var(--accent);
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    letter-spacing:0.04em;
+  }
+  .tl-item h4{font-size:17px; margin-top:5px; font-weight:600;}
+  .tl-item .org{
+    color:var(--accent);
+    font-size:14px;
+    font-weight:500;
+    margin-top:2px;
+  }
+  .tl-item ul{
+    margin:12px 0 0;
+    padding-left:18px;
+    color:var(--ink-muted);
+    font-size:14.5px;
+  }
+  .tl-item li{margin-bottom:5px;}
+  .tl-tag{
+    display:inline-block;
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    border:1px solid var(--border);
+    padding:3px 8px;
+    border-radius:5px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .project-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+  .project-thumb{
+    height:130px;
+    background:
+      repeating-linear-gradient(135deg, var(--accent-soft) 0 10px, #EFF7F6 10px 20px);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-bottom:1px solid var(--border);
+  }
+  .project-body{padding:18px 18px 20px; flex:1; display:flex; flex-direction:column;}
+  .project-body h4{font-size:16px; font-weight:600;}
+  .project-body p{
+    margin-top:8px;
+    font-size:13.5px;
+    color:var(--ink-muted);
+    flex:1;
+  }
+  .project-foot{
+    margin-top:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .project-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  .project-link{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--accent);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px 26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .edu-card + .edu-card{margin-top:14px;}
+  .edu-card h4{font-size:17px; font-weight:600;}
+  .edu-card .prog{color:var(--ink-muted); font-size:14px; margin-top:3px;}
+  .edu-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+  .gpa-pill{
+    display:inline-block;
+    margin-top:8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:6px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background:var(--primary);
+    border-radius:18px;
+    padding:52px 48px;
+    color:#fff;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .contact-panel h2{color:#fff; font-size:28px;}
+  .contact-panel p{color:rgba(255,255,255,0.72); margin-top:12px; font-size:15px; max-width:44ch;}
+  .contact-actions{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;}
+  .contact-panel .btn-primary{background:#fff; color:var(--primary);}
+  .contact-panel .btn-primary:hover{background:#EEF3F5;}
+  .contact-panel .btn-ghost{border-color:rgba(255,255,255,0.3); color:#fff;}
+  .contact-panel .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,0.08);}
+  .contact-list{display:flex; flex-direction:column; gap:14px;}
+  .contact-list .row{
+    display:flex; align-items:center; gap:12px;
+    font-size:14.5px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+  .contact-list .row:last-child{border-bottom:none; padding-bottom:0;}
+  .contact-list .ico{
+    width:34px;height:34px;border-radius:8px;
+    background:rgba(255,255,255,0.1);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .contact-list a:hover{text-decoration:underline;}
+
+  footer{
+    padding:32px 0 40px;
+    text-align:center;
+    color:var(--ink-faint);
+    font-size:12.5px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .badge-card{max-width:380px;}
+    .cert-grid{grid-template-columns:repeat(3,1fr);}
+    .skills-grid{grid-template-columns:1fr;}
+    .project-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-panel{grid-template-columns:1fr;}
+    nav.links{display:none;}
+  }
+  @media (max-width: 620px){
+    .wrap{padding:0 20px;}
+    .hero h1{font-size:32px;}
+    .cert-grid{grid-template-columns:repeat(2,1fr);}
+    .project-grid{grid-template-columns:1fr;}
+    .contact-panel{padding:36px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">OM</div>
+      Omar Marei
+    </div>
+    <nav class="links">
+      <a href="#certifications">Certifications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary btn-sm">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Available for SOC Analyst &amp; Cybersecurity Roles</p>
+      <h1>Securing systems, <span>one log entry</span> at a time.</h1>
+      <p class="lead">Cybersecurity-focused Computer Engineering student with hands-on experience in security monitoring, vulnerability assessment, and incident response across five internships in aviation, engineering, and industrial environments.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="#" class="btn btn-ghost" id="resumeBtn">Download résumé</a>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><b>5</b><span>Internships</span></div>
+        <div class="stat"><b>5</b><span>Certifications</span></div>
+        <div class="stat"><b>3.5</b><span>GPA / 4.0</span></div>
+        <div class="stat"><b>2027</b><span>Graduating</span></div>
+      </div>
+    </div>
+
+    <div class="badge-card reveal">
+      <div class="badge-top">
+        <span class="id">ID // AAST-CYB-2027</span>
+        <span class="status"><i></i>Active</span>
+      </div>
+      <div class="badge-body">
+        <div class="badge-photo">OM</div>
+        <h3>Omar Mohamed Marei</h3>
+        <div class="role">Cybersecurity Analyst — In Training</div>
+        <div class="badge-divider"></div>
+        <div class="badge-row"><span class="k">CLEARANCE</span><span class="v">Entry-Level / Intern</span></div>
+        <div class="badge-row"><span class="k">FOCUS</span><span class="v">SOC · Threat Detection</span></div>
+        <div class="badge-row"><span class="k">CERTS</span><span class="v">CEH · Security+ · +3</span></div>
+        <div class="badge-row"><span class="k">LOCATION</span><span class="v">Cairo, Egypt</span></div>
+        <div class="badge-scan"></div>
+        <div class="badge-caption">VERIFIED CREDENTIALS — SCAN TO CONNECT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Credentials</p>
+      <h2>Certifications</h2>
+      <p>Industry-recognized certifications validating hands-on knowledge across offensive security, defense, networking, and systems administration.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-glyph">CEH</div>
+        <h4>Certified Ethical Hacker</h4>
+        <div class="issuer">EC-Council</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-glyph">S+</div>
+        <h4>CompTIA Security+</h4>
+        <div class="issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-glyph">PT+</div>
+        <h4>CompTIA PenTest+</h4>
+        <div class="issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-glyph">L+</div>
+        <h4>CompTIA Linux+</h4>
+        <div class="issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-glyph">CCNP</div>
+        <h4>Cisco Certified Network Professional</h4>
+        <div class="issuer">Cisco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capabilities</p>
+      <h2>Technical skills</h2>
+      <p>A working toolkit spanning security operations, offensive testing tools, and the frameworks used to reason about risk.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block reveal">
+        <h4>Security Operations</h4>
+        <div class="chip-row">
+          <span class="chip">SIEM / Log Analysis</span>
+          <span class="chip">Threat Detection</span>
+          <span class="chip">Threat Intelligence</span>
+          <span class="chip">Incident Response</span>
+          <span class="chip">Vulnerability Assessment</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Tools</h4>
+        <div class="chip-row">
+          <span class="chip">Wireshark</span>
+          <span class="chip">Burp Suite</span>
+          <span class="chip">Nmap</span>
+          <span class="chip">Nessus</span>
+          <span class="chip">Metasploit</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Networking &amp; Systems</h4>
+        <div class="chip-row">
+          <span class="chip">TCP/IP</span>
+          <span class="chip">Firewall Config</span>
+          <span class="chip">Linux (Kali/Ubuntu)</span>
+          <span class="chip">Windows</span>
+          <span class="chip">Active Directory</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Frameworks &amp; Concepts</h4>
+        <div class="chip-row">
+          <span class="chip">NIST CSF</span>
+          <span class="chip">OWASP Top 10</span>
+          <span class="chip">Zero Trust</span>
+          <span class="chip">CIA Triad</span>
+          <span class="chip">IDS/IPS</span>
+          <span class="chip">MFA</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Programming</h4>
+        <div class="chip-row">
+          <span class="chip">Python</span>
+          <span class="chip">Bash</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <h4>Platforms</h4>
+        <div class="chip-row">
+          <span class="chip">Cisco Packet Tracer</span>
+          <span class="chip">VMware</span>
+          <span class="chip">VirtualBox</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Track Record</p>
+      <h2>Experience</h2>
+      <p>Five internships across aviation, engineering consulting, and industrial control — plus ongoing HR leadership at university level.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">JUN 2026 — JUL 2026 · EGYPT</div>
+        <h4>Cybersecurity Intern</h4>
+        <div class="org">ECG Engineering Consultants Group S.A.</div>
+        <ul>
+          <li>Performed vulnerability assessments and network security evaluations across client infrastructure</li>
+          <li>Supported implementation of security controls and risk mitigation measures</li>
+          <li>Prepared technical documentation summarizing findings and remediation recommendations</li>
+        </ul>
+        <span class="tl-tag">Vulnerability Assessment</span>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">AUG 2025 · EGYPT</div>
+        <h4>Data Analyst Intern</h4>
+        <div class="org">Advanced Control Systems</div>
+        <ul>
+          <li>Analyzed operational datasets to identify trends and anomalies supporting decision-making</li>
+          <li>Applied data processing tools to clean, structure, and visualize data for stakeholder review</li>
+        </ul>
+        <span class="tl-tag">Data Analysis</span>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">AUG 2024 · CAIRO, EGYPT</div>
+        <h4>Cybersecurity Analyst Intern</h4>
+        <div class="org">Petroleum Air Services (PAS)</div>
+        <ul>
+          <li>Assisted in threat intelligence gathering and threat detection to support proactive risk mitigation</li>
+          <li>Participated in implementing layered security controls across network and endpoint infrastructure</li>
+          <li>Supported security training programs and compliance audits</li>
+        </ul>
+        <span class="tl-tag">Threat Intelligence</span>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JUL 2024 — AUG 2024 · CAIRO, EGYPT</div>
+        <h4>Cybersecurity Intern</h4>
+        <div class="org">EGYPTAIR</div>
+        <ul>
+          <li>Analyzed SIEM logs to identify security events and supported firewall rule tuning</li>
+          <li>Participated in vulnerability scanning and access control review across enterprise systems</li>
+          <li>Supported endpoint protection, incident response procedures, and policy enforcement</li>
+        </ul>
+        <span class="tl-tag">SIEM · Incident Response</span>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">NOV 2022 — PRESENT · CAIRO, EGYPT</div>
+        <h4>Director of HR Department</h4>
+        <div class="org">AAST Student Council (Student Organization)</div>
+        <ul>
+          <li>Managed HR operations for 200+ students, overseeing recruitment, evaluation, and reporting</li>
+          <li>Built a digital KPI-based monitoring system to track team performance</li>
+        </ul>
+        <span class="tl-tag">Leadership</span>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JAN 2022 — JAN 2024 · CAIRO, EGYPT</div>
+        <h4>Supervisor</h4>
+        <div class="org">Ticketmarchee</div>
+        <ul>
+          <li>Oversaw 180+ events from planning to execution, coordinating vendors and volunteers</li>
+        </ul>
+        <span class="tl-tag">Operations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Hands-On Work</p>
+      <h2>Projects</h2>
+      <p>Independent labs and challenges built to apply offensive and defensive security concepts outside the internship setting.</p>
+    </div>
+    <div class="project-grid">
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>TryHackMe CTF Challenges</h4>
+          <p>Completed 25+ rooms (Vulnversity, Blue, Pre-Security) covering enumeration, privilege escalation, and post-exploitation.</p>
+          <div class="project-foot">
+            <span class="project-tag">CTF · Offensive</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>Wireshark Packet Analysis</h4>
+          <p>Captured and analyzed network traffic to detect ARP spoofing and DNS poisoning, using filters to isolate suspicious activity.</p>
+          <div class="project-foot">
+            <span class="project-tag">Network Forensics</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>Nessus Vulnerability Scan</h4>
+          <p>Performed vulnerability scans on a local network, documented CVEs, and created a risk-based remediation checklist.</p>
+          <div class="project-foot">
+            <span class="project-tag">Vulnerability Mgmt</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>HR KPI Dashboard &amp; Council App</h4>
+          <p>Built an automated KPI dashboard (Notion) and a low-code HR app (Glide) for reports, warnings, and role-based notifications.</p>
+          <div class="project-foot">
+            <span class="project-tag">Notion · Glide</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>Incident Response Runbook</h4>
+          <p>Placeholder — add a writeup of an IR tabletop exercise or documented playbook you've built.</p>
+          <div class="project-foot">
+            <span class="project-tag">Incident Response</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-thumb">Screenshot placeholder</div>
+        <div class="project-body">
+          <h4>Home Security Lab</h4>
+          <p>Placeholder — add a writeup of your VMware/VirtualBox lab setup for testing detections.</p>
+          <div class="project-foot">
+            <span class="project-tag">Home Lab</span>
+            <a href="#" class="project-link">View →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Background</p>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <h4>Arab Academy for Science, Technology &amp; Maritime Transport</h4>
+        <div class="prog">Bachelor of Engineering, Computer Engineering</div>
+        <div class="gpa-pill">GPA 3.5 / 4.0</div>
+      </div>
+      <div class="edu-date">SEP 2022 — EXPECTED 2027</div>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <h4>The English School</h4>
+        <div class="prog">High School Diploma</div>
+      </div>
+      <div class="edu-date">SEP 2009 — JUN 2022</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <p class="eyebrow" style="color:#8FE0D8;">Let's connect</p>
+        <h2>Open to entry-level SOC Analyst &amp; cybersecurity opportunities.</h2>
+        <p>Graduating in 2027 and actively looking for internships and full-time roles where I can apply hands-on security experience to a real team.</p>
+        <div class="contact-actions">
+          <a href="mailto:omarmarei05@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="https://linkedin.com/in/omar-marei-04769428a" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn profile</a>
+        </div>
+      </div>
+      <div class="contact-list">
+        <div class="row"><span class="ico">@</span><a href="mailto:omarmarei05@gmail.com">omarmarei05@gmail.com</a></div>
+        <div class="row"><span class="ico">☎</span><a href="tel:+201553071798">+20 155 307 1798</a></div>
+        <div class="row"><span class="ico">in</span><a href="https://linkedin.com/in/omar-marei-04769428a" target="_blank" rel="noopener">linkedin.com/in/omar-marei</a></div>
+        <div class="row"><span class="ico">⌖</span>New Cairo, Egypt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 OMAR MOHAMED MAREI — BUILT WITH INTENTION
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Resume button placeholder behavior
+  document.getElementById('resumeBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    alert('Add a link to your résumé PDF here (e.g., host it alongside this page and point this button to it).');
+  });
+</script>
+
+</body>
+</html>
